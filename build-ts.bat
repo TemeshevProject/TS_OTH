@@ -35,9 +35,10 @@ echo  22. corpuls3
 echo  23. uAngio AVIVA CX
 echo  24. uAngio AVIVA CX (komplekt 2)
 echo  25. MATACHANA S1010 E-2
+echo  26. SR2000
 echo  0. Exit
 echo.
-set /p CHOICE=Select 0-25: 
+set /p CHOICE=Select 0-26: 
 
 if "%CHOICE%"=="1" set TARGET=giotto& goto run
 if "%CHOICE%"=="2" set TARGET=perfox& goto run
@@ -64,6 +65,7 @@ if "%CHOICE%"=="22" set TARGET=corpuls3& goto run
 if "%CHOICE%"=="23" set TARGET=uangio& goto run
 if "%CHOICE%"=="24" set TARGET=uangiokit2& goto run
 if "%CHOICE%"=="25" set TARGET=matachana& goto run
+if "%CHOICE%"=="26" set TARGET=sr2000& goto run
 if "%CHOICE%"=="0" exit /b 0
 goto menu
 
@@ -96,6 +98,7 @@ if /I "%TARGET%"=="corpuls3" set SCRIPT=run_fill_corpuls3.js
 if /I "%TARGET%"=="uangio" set SCRIPT=run_fill_uangio_aviva_cx.js
 if /I "%TARGET%"=="uangiokit2" set SCRIPT=run_fill_uangio_aviva_cx_kit2.js
 if /I "%TARGET%"=="matachana" set SCRIPT=run_fill_matachana_s1010.js
+if /I "%TARGET%"=="sr2000" set SCRIPT=run_fill_sr2000.js
 
 if "%SCRIPT%"=="" (
   echo Unknown target: %TARGET%
@@ -207,6 +210,11 @@ if /I "%TARGET%"=="uangiokit2" (
 
 if /I "%TARGET%"=="matachana" (
   call build-matachana-s1010.bat
+  exit /b %ERRORLEVEL%
+)
+
+if /I "%TARGET%"=="sr2000" (
+  call build-sr2000.bat
   exit /b %ERRORLEVEL%
 )
 
