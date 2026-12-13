@@ -40,9 +40,10 @@ echo  27. OXYVITAL-29
 echo  28. GIOTTO CLASS 40000
 echo  29. P50 Elite
 echo  30. PerfoX 3000A
+echo  31. Resona A20S
 echo  0. Exit
 echo.
-set /p CHOICE=Select 0-30: 
+set /p CHOICE=Select 0-31: 
 
 if "%CHOICE%"=="1" set TARGET=giotto& goto run
 if "%CHOICE%"=="2" set TARGET=perfox& goto run
@@ -74,6 +75,7 @@ if "%CHOICE%"=="27" set TARGET=oxyvital& goto run
 if "%CHOICE%"=="28" set TARGET=giottoclass& goto run
 if "%CHOICE%"=="29" set TARGET=p50elite& goto run
 if "%CHOICE%"=="30" set TARGET=perfox3000a& goto run
+if "%CHOICE%"=="31" set TARGET=resonaa20s& goto run
 if "%CHOICE%"=="0" exit /b 0
 goto menu
 
@@ -111,6 +113,7 @@ if /I "%TARGET%"=="oxyvital" set SCRIPT=run_fill_oxyvital.js
 if /I "%TARGET%"=="giottoclass" set SCRIPT=run_fill_giotto_class.js
 if /I "%TARGET%"=="p50elite" set SCRIPT=run_fill_p50elite.js
 if /I "%TARGET%"=="perfox3000a" set SCRIPT=run_fill_perfox_3000a.js
+if /I "%TARGET%"=="resonaa20s" set SCRIPT=run_fill_resona_a20s.js
 
 if "%SCRIPT%"=="" (
   echo Unknown target: %TARGET%
@@ -242,6 +245,11 @@ if /I "%TARGET%"=="p50elite" (
 
 if /I "%TARGET%"=="perfox3000a" (
   call build-perfox-3000a.bat
+  exit /b %ERRORLEVEL%
+)
+
+if /I "%TARGET%"=="resonaa20s" (
+  call build-resona-a20s.bat
   exit /b %ERRORLEVEL%
 )
 
